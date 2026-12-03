@@ -48,14 +48,13 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 - Wrote some tests and started to understand how tests in python is written, how you create an object for testing purposes in python, how to create mock data to check the random parts, asserts and pytest.raises.
 
-- 100% coverage tells me that "all of the code is under test", but bugs can still be found as the coverage only tells me that each line of code is under test but edge-cases may still need tests. 
+- 100% coverage tells me that "all of the code is under test", but bugs can still be found as the coverage only tells me that each line of code is under test. Lower coverage will tell me that I probably should have more tests but. Even though i have 100% coverage bugs can still exist thus edge-cases may still need tests. 
 
 - The bug that was in the code needed a test that checks for the exact goal, not above it. Both tests should exist as both the exact and above goal needs to be tested.
 
 - Some other tests that could be done, check that game is reset after winning (that scores dont carry over), when a player 1 holds does player 2 score stay the same? Check for a negative goal value when game is created.
 
-- 7a1f6a8945837d5cbe5bff5564701e8a560118c0
-[7a1f6a8945837d5cbe5bff5564701e8a560118c0](https://github.com/Fellaan/Clean-code-assignment/commit/7a1f6a8945837d5cbe5bff5564701e8a560118c0)
+- Although i forgot to commit each time for this part of the assingment, i feel like this was a good thing cause now i most definetly wont forget it more times. The commit that I did after i was done with most of the tests. [7a1f6](https://github.com/Fellaan/Clean-code-assignment/commit/7a1f6a8945837d5cbe5bff5564701e8a560118c0)
 
 ### What I did
 
