@@ -152,6 +152,14 @@ def test_no_hold_after_the_game_is_over(game):
         game.hold()
 
 
+def test_a_score_exactly_at_the_goal_wins(game):
+    game.die = FakeDie(6, 6, 4, 4)
+    for _ in range(4):
+        game.roll()
+
+    game.hold()
+    
+    assert game.winner == "Ada"
         
     
 
