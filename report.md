@@ -60,11 +60,23 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 ### An open question
 
+- What does 100% coverage actually tell us? 
+
+- Which code is *worth* testing?
+
 ### What I think now
+
+- Unit tests are a good way to understand the scope of the code and what the code should do. The characterisation tests that we wrote here tell us what we expect from the code before we do any refactoring. Making sure that we can refactor the code without changing the underlying behaviour/rules that the original code had.
 
 ## 4 TDD
 
 <!-- Test-driven development: red, green, refactor, and what it did to your code and the way you worked. -->
+
+- Trouble figuring out how I would move the FakeDie Class and method to make it work. Got it working after changing each call to the new method defined in the conftest.py
+
+- 3, did not find any need to refactor. No duplicate names and things are quite clear. Class name could be changed from HoldAt maybe since its more of  a method rather than a class name.
+
+- Interesting to force oneself to write a test and then force it to fail to check that it will fail. We didnt do this in the OOD course, there we added tests after most of the code was written. Didnt do true TDD
 
 ### What I did
 
