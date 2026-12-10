@@ -68,6 +68,7 @@ def test_hold_at_10_if_limit_is_10(game):
     
 def test_hold_at_lower_total_if_it_wins_game(game):
     game.scores[game.player] = game.goal - 5
+    game.turn_total = 10
     strategy = HoldAt()
     
     assert not strategy.wants_to_roll(game)
