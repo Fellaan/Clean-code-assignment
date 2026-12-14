@@ -94,3 +94,12 @@ def test_play_turn_rolls_return_correct_rolls(game, fake_die):
     rolls = play_turn(game, HoldAt(20))
 
     assert rolls == [6, 6, 6, 4]
+
+
+def test_play_turn_can_win_game(game, fake_die):
+    game.die = fake_die(6)
+    game.scores["Ada"] = 95
+
+    play_turn(game, HoldAt(20))
+
+    assert game.winner == "Ada"
