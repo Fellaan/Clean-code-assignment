@@ -79,7 +79,6 @@ def test_play_turn_rolls_until_the_limit_then_holds(game, fake_die):
     assert game.player == "Bo"
 
 
-@pytest.mark.xfail(strict=True, reason="Play continues to roll after a 1")
 def test_play_turn_rolls_1_gives_score_of_0_and_ends_turn(game, fake_die):
     game.die = fake_die(5, 1)
 
