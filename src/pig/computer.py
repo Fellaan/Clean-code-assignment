@@ -27,9 +27,9 @@ class HoldAt:
 def play_turn(game, strategy):
     rolls = []
     while strategy.wants_to_roll(game):
-        value = game.roll()
-        rolls.append(value)
-        if value == 1:
+        die_value = game.roll()
+        rolls.append(die_value)
+        if die_value == 1:
             return rolls
 
     game.hold()
