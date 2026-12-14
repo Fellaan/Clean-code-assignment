@@ -29,54 +29,48 @@ def game():
     return PigGame(["Ada", "Bo"])
 
 
+@pytest.mark.parametrize(
+    "limit, turn_total, should_roll",
+    [
+        (20, 0, True),
+        (20, 20, False),
+        (20, 19, True),
+        (20, 25, False),
+        (10, 10, False),
+        (10, 9, True),
+    ],
+)
+def test_hold_at_different_limits_and_turn_totals(game, limit, turn_total, should_roll):
+    game.turn_total = turn_total
+    strategy = HoldAt(limit)
+
+    assert strategy.wants_to_roll(game) == should_roll
+
+
 def test_hold_at_20_rolls_when_the_turn_total_is_0(game):
     strategy = HoldAt(20)
 
     assert strategy.wants_to_roll(game)
 
 
-def test_hold_at_20_holds_when_turn_total_is_20(game):
-    game.turn_total = 20
-    strategy = HoldAt(20)
-    
-    assert not strategy.wants_to_roll(game)
-    
-def test_hold_at_20_rolls_when_the_turn_total_is_19_and_holds_at_25(game):
-    game.turn_total = 19
-    strategy = HoldAt(20)
-    
-    assert strategy.wants_to_roll(game)
-    
-    game.turn_total = 25
-    
-    assert not strategy.wants_to_roll(game)
-    
-    
 def test_limit_is_20_by_default(game):
     game.turn_total = 20
     strategy = HoldAt()
-    
+
     assert not strategy.wants_to_roll(game)
-    
-    
-def test_hold_at_10_if_limit_is_10(game):
-    game.turn_total = 10
-    strategy = HoldAt(10)
-    
-    assert not strategy.wants_to_roll(game)
-    
-    
+
+
 def test_hold_at_lower_total_if_it_wins_game(game):
     game.scores[game.player] = game.goal - 5
     game.turn_total = 10
     strategy = HoldAt()
-    
+
     assert not strategy.wants_to_roll(game)
-    
-    
+
+
 def test_rolls_when_holding_is_one_short_of_winning(game):
     game.scores[game.player] = game.goal - 5
     game.turn_total = 4
     strategy = HoldAt()
-    
+
     assert strategy.wants_to_roll(game)
