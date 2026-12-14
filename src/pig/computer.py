@@ -22,3 +22,7 @@ class HoldAt:
     def _reached_the_limit(self, game):
         """Returns true if the turn total of rolls is greater than the limit"""
         return game.turn_total >= self.limit
+
+
+def play_turn(game, strategy):
+    raise NotImplementedError
