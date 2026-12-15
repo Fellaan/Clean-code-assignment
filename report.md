@@ -80,6 +80,14 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 - Add some commits from this part.
 
+- Refactoring tests with parametrize, lets us test several things with one test and different parameters [13e66db](https://github.com/Fellaan/Clean-code-assignment/commit/13e66db96a9203642660c16dbb2ac27ca110b75f)
+
+
+- Refactoring, forgot to remove a test [a41abda](https://github.com/Fellaan/Clean-code-assignment/commit/a41abda6da89fe9931a23b2e8095e5ada7ae85de)
+
+
+- Refactoring, splitting logic into functions [502438](https://github.com/Fellaan/Clean-code-assignment/commit/502438bfff0bed0c9a03d96b8b2c22dbf75ad498)
+
 ### What I did
 
 - I definetly did it wrong in the beginning as i did not mark every red test as an Xfail, but I got the hang of it later in the assignment, so there are atleast some that are marked. But some are just committed with the comment Red: and then what i did.
