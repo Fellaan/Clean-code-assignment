@@ -78,11 +78,25 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 - Interesting to force oneself to write a test and then force it to fail to check that it will fail. We didnt do this in the OOD course, there we added tests after most of the code was written. Didnt do true TDD
 
+- Add some commits from this part.
+
 ### What I did
+
+- I definetly did it wrong in the beginning as i did not mark every red test as an Xfail, but I got the hang of it later in the assignment, so there are atleast some that are marked. But some are just committed with the comment Red: and then what i did.
+
+- Wrote tests for the strategy, what it should return. Each test was first red and then I implemented the least amount of code to get that test green.
 
 ### An open question
 
+- Is this actually used as a way of developing code today?
+
+- Could this way of coding be combined with other strategies to make it more efficient?
+
 ### What I think now
+
+- A bit tedious to code this way, especially if following the exact way we did in this part. By writing a test, marking it as an expected fail, committing and then write the least amount of code to make it pass. Personally i would probably write some tests and then try to make each of them pass, commiting each green test instead of each red and green.
+
+- You get to focus on only one part, as the test that you write force you to implement one specific behaviour. So the code is quite efficient and does only what it is supposed to do. Though the code goes through many iterations of what it looks like before it gets its final form. It takes some time to get to a finished product.
 
 ## 5 Code that is hard to test
 
