@@ -16,7 +16,7 @@ def human_turn():
     turn_total = 0
     while True:
         answer = input(f"Your turn total is {turn_total}. Roll or hold? [r/h] ")
-        if answer.strip().lower() == "h":
+        if is_hold(answer):
             scores["you"] += turn_total
             print(f"You hold. Your score is {scores['you']}.")
             return
@@ -30,7 +30,7 @@ def human_turn():
 
 def computer_turn():
     turn_total = 0
-    while turn_total < COMPUTER_HOLDS_AT and scores["computer"] + turn_total < GOAL:
+    while computer_wants_to_roll(scores["computer"], turn_total):
         time.sleep(0.5)  # so that you can follow what the computer does
         value = random.randint(1, 6)
         if value == 1:
@@ -56,6 +56,16 @@ def play():
             print("The computer wins.")
             return
         print(f"You have {scores['you']}, the computer {scores['computer']}.")
+
+
+def is_hold(answer: str) -> bool:
+    """True if the answer means hold: h, in either case. Any other answer rolls."""
+    return answer.strip().lower() == "h"
+
+
+def computer_wants_to_roll(score, turn_total):
+    """True if turn total is less than COMPUTER_HOLDS_AT and if computer total is less than GOAL"""
+    return turn_total < COMPUTER_HOLDS_AT and score + turn_total < GOAL
 
 
 def main():
