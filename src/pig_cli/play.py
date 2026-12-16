@@ -9,8 +9,6 @@ import time
 GOAL = 100
 COMPUTER_HOLDS_AT = 20
 
-scores = {"you": 0, "computer": 0}
-
 
 def is_hold(answer: str) -> bool:
     """True if the answer means hold: h, in either case. Any other answer rolls."""
@@ -26,18 +24,18 @@ def roll_die() -> int:
     return random.randint(1, 6)
 
 
-def human_turn(roll=roll_die):
+def human_turn(human_score: int, roll=roll_die):
     turn_total = 0
     while True:
         answer = input(f"Your turn total is {turn_total}. Roll or hold? [r/h] ")
         if is_hold(answer):
-            scores["you"] += turn_total
-            print(f"You hold. Your score is {scores['you']}.")
-            return
+            human_score += turn_total
+            print(f"You hold. Your score is {human_score}.")
+            return human_score
         value = roll()
         if value == 1:
             print("You rolled a 1 and lose your turn total.")
-            return
+            return human_score
         turn_total += value
         print(f"You rolled a {value}.")
 
@@ -58,19 +56,19 @@ def computer_turn(computer_score: int, roll=roll_die, pause=0.5):
 
 
 def play():
-    scores["you"] = 0
+    human_score = 0
     computer_score = 0
     print(f"Pig: the first to {GOAL} wins. A 1 loses your turn total.")
     while True:
-        human_turn()
-        if scores["you"] >= GOAL:
+        human_score = human_turn(human_score)
+        if human_score >= GOAL:
             print("You win!")
             return
         computer_score = computer_turn(computer_score)
         if computer_score >= GOAL:
             print("The computer wins.")
             return
-        print(f"You have {scores['you']}, the computer {computer_score}.")
+        print(f"You have {human_score}, the computer {computer_score}.")
 
 
 def main():
