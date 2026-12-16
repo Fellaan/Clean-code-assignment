@@ -12,7 +12,21 @@ COMPUTER_HOLDS_AT = 20
 scores = {"you": 0, "computer": 0}
 
 
-def human_turn():
+def is_hold(answer: str) -> bool:
+    """True if the answer means hold: h, in either case. Any other answer rolls."""
+    return answer.strip().lower() == "h"
+
+
+def computer_wants_to_roll(score, turn_total):
+    """True if turn total is less than COMPUTER_HOLDS_AT and if computer total is less than GOAL"""
+    return turn_total < COMPUTER_HOLDS_AT and score + turn_total < GOAL
+
+
+def roll_die() -> int:
+    return random.randint(1, 6)
+
+
+def human_turn(roll=roll_die):
     turn_total = 0
     while True:
         answer = input(f"Your turn total is {turn_total}. Roll or hold? [r/h] ")
@@ -20,7 +34,7 @@ def human_turn():
             scores["you"] += turn_total
             print(f"You hold. Your score is {scores['you']}.")
             return
-        value = random.randint(1, 6)
+        value = roll()
         if value == 1:
             print("You rolled a 1 and lose your turn total.")
             return
@@ -28,11 +42,11 @@ def human_turn():
         print(f"You rolled a {value}.")
 
 
-def computer_turn():
+def computer_turn(roll=roll_die, pause=0.5):
     turn_total = 0
     while computer_wants_to_roll(scores["computer"], turn_total):
-        time.sleep(0.5)  # so that you can follow what the computer does
-        value = random.randint(1, 6)
+        time.sleep(pause)  # so that you can follow what the computer does
+        value = roll()
         if value == 1:
             print("The computer rolled a 1 and loses its turn total.")
             return
@@ -56,16 +70,6 @@ def play():
             print("The computer wins.")
             return
         print(f"You have {scores['you']}, the computer {scores['computer']}.")
-
-
-def is_hold(answer: str) -> bool:
-    """True if the answer means hold: h, in either case. Any other answer rolls."""
-    return answer.strip().lower() == "h"
-
-
-def computer_wants_to_roll(score, turn_total):
-    """True if turn total is less than COMPUTER_HOLDS_AT and if computer total is less than GOAL"""
-    return turn_total < COMPUTER_HOLDS_AT and score + turn_total < GOAL
 
 
 def main():
