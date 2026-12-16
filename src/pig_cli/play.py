@@ -42,34 +42,35 @@ def human_turn(roll=roll_die):
         print(f"You rolled a {value}.")
 
 
-def computer_turn(roll=roll_die, pause=0.5):
+def computer_turn(computer_score: int, roll=roll_die, pause=0.5):
     turn_total = 0
-    while computer_wants_to_roll(scores["computer"], turn_total):
+    while computer_wants_to_roll(computer_score, turn_total):
         time.sleep(pause)  # so that you can follow what the computer does
         value = roll()
         if value == 1:
             print("The computer rolled a 1 and loses its turn total.")
-            return
+            return computer_score
         turn_total += value
         print(f"The computer rolled a {value}.")
-    scores["computer"] += turn_total
-    print(f"The computer holds. Its score is {scores['computer']}.")
+    computer_score += turn_total
+    print(f"The computer holds. Its score is {computer_score}.")
+    return computer_score
 
 
 def play():
     scores["you"] = 0
-    scores["computer"] = 0
+    computer_score = 0
     print(f"Pig: the first to {GOAL} wins. A 1 loses your turn total.")
     while True:
         human_turn()
         if scores["you"] >= GOAL:
             print("You win!")
             return
-        computer_turn()
-        if scores["computer"] >= GOAL:
+        computer_score = computer_turn(computer_score)
+        if computer_score >= GOAL:
             print("The computer wins.")
             return
-        print(f"You have {scores['you']}, the computer {scores['computer']}.")
+        print(f"You have {scores['you']}, the computer {computer_score}.")
 
 
 def main():
