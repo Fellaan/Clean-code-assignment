@@ -113,6 +113,16 @@ Code that was not written to be tested: what made it hard (input, output, random
 characterisation tests, seams, test doubles and monkeypatch.
 -->
 
+- Inputs are hard to test, especially when hard implemented. Creating a seam might not be the most obvious way to solve it when youve never done it before, but it is a good solution that forces oneself to think more about how the code is written from the beginning to make it more testable and reliable in that sense.
+
+- Prints have the same problem as input, we cant really test it without a seam as theyre just printed in the bash terminal. So same thing here, creating the seam feels mandatory to be able to test it. Unless the text is a return from a function, but then we still cant test the print.
+
+- The dice was not tested, as it is hard to test for randomness. This could be a part that would have to be tested during runtime. Making sure that it works as intended when the program is running.
+
+- Doing test doubles with parametrize is really nice, since we can create several inputs for "one" test case. Sush as checking that any answer but h will roll the die. By using parametrize I could skip alot of duplicate tests and just "reuse" one test for it if I expect the same outcome.
+
+- I personally feel like writing the tests with the help monkeypatch is a good way to do the tests and to create the inputs that each test requires. Although i somewhat feel like I havent really done anything with it, since we get it as a finished function. And understanding exactly what it does in the code is somewhat tricky, though when it is setup it is really easy and straightforward to use. 
+
 ### What I did
 
 ### An open question
