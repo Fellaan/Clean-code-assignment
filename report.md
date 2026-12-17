@@ -54,9 +54,11 @@ Which helped you, which got in your way, and which would you keep in your next p
 
 - Some other tests that could be done, check that game is reset after winning (that scores dont carry over), when a player 1 holds does player 2 score stay the same? Check for a negative goal value when game is created.
 
-- Although i forgot to commit each time for this part of the assingment, i feel like this was a good thing cause now i most definetly wont forget it more times. The commit that I did after i was done with most of the tests. [7a1f6](https://github.com/Fellaan/Clean-code-assignment/commit/7a1f6a8945837d5cbe5bff5564701e8a560118c0)
+
 
 ### What I did
+
+- Although i forgot to commit each time for this part of the assingment, i feel like this was a good thing cause now i most definetly wont forget it more times. The commit that I did after i was done with most of the tests. [7a1f6](https://github.com/Fellaan/Clean-code-assignment/commit/7a1f6a8945837d5cbe5bff5564701e8a560118c0)
 
 ### An open question
 
@@ -125,9 +127,22 @@ characterisation tests, seams, test doubles and monkeypatch.
 
 ### What I did
 
+- Dependency injection for the dice in human and computer turn, this allows for easier testing changing the code during the tests. Also allows the tests for computer turn to run faster as i can pass in a time to change the variable that the computer sleeps. Putting this to 0 runs the tests faster as it doesnt have to wait for each roll. [c6fcc5](https://github.com/Fellaan/Clean-code-assignment/commit/c6fcc570505a8e5dab12dadff635757bc266a001)
+
+- Moving logic from the decisions in the human turn to its own function. Making it possible to test the is_hold function on its own instead of having to test it through the human turn function. Also some of the tests are written with parametrize to reduce the amount of tests written, allowing me to test the function with different inputs that have the same outcome. [445e24](https://github.com/Fellaan/Clean-code-assignment/commit/445e24232b3401d54fd38f353beeb7c546598735)
+
 ### An open question
 
+- What other tools exist for this?
+
+- Is all "good" code written with this in mind?
+
 ### What I think now
+
+- I enjoyed this part, as this way of thinking is somewhat new for me. Sure we have written tests in another course before but there we did not have to write any tests for the "user interface" so no prints or inputs was tested. So we only tested the functions in the "domain layer" where most of logic was found. But with these tests we put each small function under tests and then also the bigger picture of the larger functions are tested aswell. 
+
+- We also havent really refactored any code. So this was also fun, going through the steps of writing the characterization tests to find out what the code actually should do and then finding ways to break parts out to make new functions that make the code easier to read and to work with. This feels like a skill that could be really important, especially with the amount of ai written code that sometimes has some hallucination and some dead code that is not needed. Or just bad human code. Finding this and making the code more efficient seems like something that we will have to do when we actually work at a company. 
+
 
 ## 6 Clean code
 
