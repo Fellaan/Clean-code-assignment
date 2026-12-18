@@ -7,6 +7,7 @@ DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
 PREMIUM_EXTRA = 25
 NORMAL_EXTRA = 10
+VAT_RATE = 0.12
 
 
 def receipt(order, student, delivery):
@@ -43,7 +44,7 @@ def receipt(order, student, delivery):
             total += DELIVERY_FEE
     receipt_lines.append("=" * 36)
     receipt_lines.append("Total".ljust(28) + f"{total:8.2f}")
-    receipt_lines.append("of which VAT".ljust(28) + f"{total - total / 1.12:8.2f}")
+    receipt_lines.append("of which VAT".ljust(28) + f"{total - total / (1 + VAT_RATE):8.2f}")
     return "\n".join(receipt_lines)
 
 
