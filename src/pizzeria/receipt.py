@@ -32,19 +32,12 @@ def receipt(order, student, delivery):
     receipt_lines = []
     subtotal = 0
     for pizza, size, extras in order:
-        pizza_price = price(pizza, size)
-        extra_price = 0
-        for extra in extras:
-            if extra == "prosciutto" or extra == "bufala":
-                extra_price += PREMIUM_EXTRA
-            else:
-                extra_price += NORMAL_EXTRA
-        if size == "family":
-            extra_price = extra_price * 2  
-        receipt_lines.append(line((size.capitalize() + " " + pizza), pizza_price + extra_price))
+        price_of_pizza = price(pizza, size)
+        price_of_extras = extras_price(size, extras)
+        receipt_lines.append(line((size.capitalize() + " " + pizza), price_of_pizza + price_of_extras))
         if len(extras) > 0:
             receipt_lines.append("  + " + ", ".join(extras))
-        subtotal += pizza_price + extra_price
+        subtotal += price_of_pizza + price_of_extras
     receipt_lines.append("-" * WIDTH)
     receipt_lines.append(line("Subtotal", subtotal))
     # 10 % off for students
@@ -75,3 +68,14 @@ def price(pizza, size):
 def line(text, amount):
     """Return a line of fthe receipt: the text, then the amount, right-aligned"""
     return text.ljust(28) + f"{amount:8.2f}"
+
+def extras_price(size, extras):
+    price_of_extras = 0
+    for extra in extras:
+        if extra == "prosciutto" or extra == "bufala":
+            price_of_extras += PREMIUM_EXTRA
+        else:
+            price_of_extras += NORMAL_EXTRA
+    if size == "family":
+        return price_of_extras * 2
+    return price_of_extras
