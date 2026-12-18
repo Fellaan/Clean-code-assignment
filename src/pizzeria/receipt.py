@@ -5,6 +5,8 @@ It works, and it has tests. It was also written in a hurry, the night before the
 
 DELIVERY_FEE = 49
 FREE_DELIVERY_FROM = 300
+PREMIUM_EXTRA = 25
+NORMAL_EXTRA = 10
 
 
 def receipt(order, student, delivery):
@@ -16,9 +18,9 @@ def receipt(order, student, delivery):
         extra_price = 0
         for extra in extras:
             if extra == "prosciutto" or extra == "bufala":
-                extra_price += 25
+                extra_price += PREMIUM_EXTRA
             else:
-                extra_price += 10
+                extra_price += NORMAL_EXTRA
         if size == "family":
             extra_price = extra_price * 2
         receipt_lines.append((size.capitalize() + " " + pizza).ljust(28) + f"{pizza_price + extra_price:8.2f}")
