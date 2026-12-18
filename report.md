@@ -148,11 +148,43 @@ characterisation tests, seams, test doubles and monkeypatch.
 
 <!-- Names, functions, structure, smells and refactorings: the code you made cleaner, and the rules you broke. -->
 
+- I feel like the biggest difference that made the code easier to read was changing the mysterious names so renaming variables to something that actually made sense made the code so much easier to read. Atleast for understanding what was updated ect. Else i feel that breaking the long function was probably the biggest thing. 
+
+- There were several things that made the code easier to read, refactoring the mysterious names made the variables easier to follow and understand their place in the code. Changing the primitive obsession in the for loop also made things way easier to read as instead of just knowing order[0] now i could actually understand what each thing was. And then the long functions, exrtracting what part of the code does what. making the function names clear to what they do instead of checking for things and just doing them in a longer function.
+
+- The refactorings that made the least difference, in terms of readability for me was probably some magic number refactorings. Most of them were quite straight forward from the get go in my mind. But after the refactoring they do make a difference especially if we come back to the code, not having psuedo random numbers scattered around in the code will definetly help to understand it in the future.
+
+-Im going to re-read this code in a day or two to allow myself to smell it agian to see if i can find anything that i would change. As i feel like having touched the code quite a bit you get a little bit blind. I feel like this is probably good enough though, it feels good and i wouldnt extract more functions at this moment. Since there is a point where moving things into its own function just for the sake of it can hurt the readability. Im on the edge if the discount and delivery needs their own functions as they got really small. But i think that it made the code a little bit easier to understand.
+
 ### What I did
+
+- Most proud over these two where I split the calculation into one function and creation of the receipt into another. Since i feel like this made the most sense to do at that part, when i had both methods combined in one it did two things at once and i wanted to have them seperate. I probably should have done this big split first, as this split could have simplified some other things that happend in the code. I might not had made as many functions as i did if i had done this earlier. As some of the splt made sense before but might not after?!  [f03d54] (https://github.com/Fellaan/Clean-code-assignment/commit/f03d542a3277cba33bd2e5f158e5b1fd9fdbc67c) [309bf4](https://github.com/Fellaan/Clean-code-assignment/commit/309bf44bb43a370e94d1aa63941c76eb10abaf8a) This was two quite big changes and maybe should be smaller, cause i kinda got some problems and had to debug a little bit, but i felt that i could not have done it in smaller steps as the calculations requries all of the information and implementing the formatting of the receipt in smaller bits would have been hard? or atleast wierd with smaller steps.
+
+- Most other refactors was kept quite small, as i only extracted small bits of the code.
+
 
 ### An open question
 
+- When is refactoring unnecessary? 
+
+- How many iterations of refactoring should a codebase go through? since each developer will impose their own taste?
+
+- Could over refactoring cause harm to the code?
+
+- Whats the smallest function that should be broken out?
+
+- Is it ever okay to use primitive obsession in the code, or should we always try to unpack with names?
+
+I think that clean code is code that is maintanable and readable. Anyone that understands the language should be able to open the code and get a grasp of what it does quite quickly. Variables, methods and class names are clear and should be descriptive of their purpose.
+
 ### What I think now
+
+- I still quite agree with my statement from the beginning of the course. Anyone that is proficient in the language that the code is written in should be able to quite quickly get a grasp of what the code does. Bigger functions have a small comment about what it does describing not exactly what it does but what it provides to the codebase and what it returns.
+
+- Variables are descriptive and shouldnt be vauge.
+- Method names should also be descriptive, if it is a bigger method let a small comment describe its functionality.
+
+- If possible you should get a small understanding of each step that is made in the *Main* method that creates the connections between the methods. 
 
 ## 7 Metrics
 
