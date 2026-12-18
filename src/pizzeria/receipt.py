@@ -9,6 +9,7 @@ PREMIUM_EXTRA = 25
 NORMAL_EXTRA = 10
 VAT_RATE = 0.12
 WIDTH = 36
+STUDENT_DISCOUNT = 0.1
 
 MENU = {
     "margherita": 85,
@@ -43,7 +44,7 @@ def receipt(order, student, delivery):
     # 10 % off for students
     total = subtotal
     if student and total > 0:
-        discount = total * 0.1
+        discount = total * STUDENT_DISCOUNT
         receipt_lines.append(line("Student discount", -discount))
         total -= discount
     if delivery:
