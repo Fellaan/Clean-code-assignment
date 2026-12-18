@@ -8,7 +8,6 @@ def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     receipt_lines = []
     subtotal = 0
-    # order is a list of (pizza, size, extras)
     for pizza, size, extras in order:
         pizza_price = price(pizza, size)
         extra_price = 0
@@ -25,7 +24,7 @@ def receipt(order, student, delivery):
         subtotal += pizza_price + extra_price
     receipt_lines.append("-" * 36)
     receipt_lines.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
-    # 10 % off for students and seniors
+    # 10 % off for students
     total = subtotal
     if student and total > 0:
         discount = total * 0.1
@@ -59,5 +58,4 @@ def price(n, s):
         x = x * 0.8
     elif s == "family":
         x = x * 2
-    # x = x * 1.25 for the big one, if we get bigger boxes
     return x
