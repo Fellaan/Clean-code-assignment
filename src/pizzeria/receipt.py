@@ -24,28 +24,28 @@ def receipt(order, student, delivery):
             else:
                 extra_price += NORMAL_EXTRA
         if size == "family":
-            extra_price = extra_price * 2
-        receipt_lines.append((size.capitalize() + " " + pizza).ljust(28) + f"{pizza_price + extra_price:8.2f}")
+            extra_price = extra_price * 2  
+        receipt_lines.append(line((size.capitalize() + " " + pizza), pizza_price + extra_price))
         if len(extras) > 0:
             receipt_lines.append("  + " + ", ".join(extras))
         subtotal += pizza_price + extra_price
     receipt_lines.append("-" * WIDTH)
-    receipt_lines.append("Subtotal".ljust(28) + f"{subtotal:8.2f}")
+    receipt_lines.append(line("Subtotal", subtotal))
     # 10 % off for students
     total = subtotal
     if student and total > 0:
         discount = total * 0.1
-        receipt_lines.append("Student discount".ljust(28) + f"{-discount:8.2f}")
+        receipt_lines.append(line("Student discount", -discount))
         total -= discount
     if delivery:
         if total >= FREE_DELIVERY_FROM:
-            receipt_lines.append("Delivery".ljust(28) + f"{0:8.2f}")
+            receipt_lines.append(line("Delivery", 0))
         else:
-            receipt_lines.append("Delivery".ljust(28) + f"{DELIVERY_FEE:8.2f}")
+            receipt_lines.append(line("Delivery", DELIVERY_FEE))
             total += DELIVERY_FEE
     receipt_lines.append("=" * WIDTH)
-    receipt_lines.append("Total".ljust(28) + f"{total:8.2f}")
-    receipt_lines.append("of which VAT".ljust(28) + f"{total - total / (1 + VAT_RATE):8.2f}")
+    receipt_lines.append(line("Total", total))
+    receipt_lines.append(line("of which VAT", (total - total / (1 + VAT_RATE)))) 
     return "\n".join(receipt_lines)
 
 
@@ -66,3 +66,8 @@ def price(n, s):
     elif s == "family":
         x = x * 2
     return x
+
+
+def line(text, amount):
+    """Return a line of fthe receipt: the text, then the amount, right-aligned"""
+    return text.ljust(28) + f"{amount:8.2f}"
