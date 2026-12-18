@@ -47,11 +47,9 @@ def receipt(order, student, delivery):
         receipt_lines.append(line("Student discount", -discount))
         total -= discount
     if delivery:
-        if total >= FREE_DELIVERY_FROM:
-            receipt_lines.append(line("Delivery", 0))
-        else:
-            receipt_lines.append(line("Delivery", DELIVERY_FEE))
-            total += DELIVERY_FEE
+        fee = delivery_fee(total)
+        receipt_lines.append(line("Delivery", fee))
+        total += fee
     receipt_lines.append("=" * WIDTH)
     receipt_lines.append(line("Total", total))
     receipt_lines.append(line("of which VAT", (total - total / (1 + VAT_RATE)))) 
@@ -79,3 +77,8 @@ def extras_price(size, extras):
     if size == "family":
         return price_of_extras * 2
     return price_of_extras
+
+def delivery_fee(total):
+    if total >= FREE_DELIVERY_FROM:
+        return 0
+    return DELIVERY_FEE
