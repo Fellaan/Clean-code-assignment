@@ -22,7 +22,6 @@ MENU = {
 SIZES = {
     "small": 0.8,
     "family": 2,
-    "": 1
 }
 
 
@@ -31,8 +30,7 @@ def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
     
     processed_order = process_order(order, student, delivery)
-    return format_receipt(*processed_order)
-    
+    return format_receipt(*processed_order)  
 
 def price(pizza, size):
     """Return the price of a pizza."""
