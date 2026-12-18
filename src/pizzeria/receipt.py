@@ -10,6 +10,22 @@ NORMAL_EXTRA = 10
 VAT_RATE = 0.12
 WIDTH = 36
 
+MENU = {
+    "margherita": 85,
+    "vesuvio": 95,
+    "funghi": 95,
+    "capricciosa": 105,
+    "quattro stagioni": 115
+}
+
+SIZES = {
+    "small": 0.8,
+    "family": 2,
+    "": 1
+}
+
+
+
 
 def receipt(order, student, delivery):
     """Return the receipt for an order, as text."""
@@ -49,23 +65,11 @@ def receipt(order, student, delivery):
     return "\n".join(receipt_lines)
 
 
-def price(n, s):
+def price(pizza, size):
     """Return the price of a pizza."""
-    if n == "margherita":
-        x = 85
-    elif n == "vesuvio" or n == "funghi":
-        x = 95
-    elif n == "capricciosa":
-        x = 105
-    elif n == "quattro stagioni":
-        x = 115
-    else:
-        raise ValueError("No such pizza: " + n)
-    if s == "small":
-        x = x * 0.8
-    elif s == "family":
-        x = x * 2
-    return x
+    if pizza not in MENU:
+        raise ValueError("No such pizza: " + pizza)
+    return MENU[pizza] * SIZES.get(size, 1)
 
 
 def line(text, amount):
