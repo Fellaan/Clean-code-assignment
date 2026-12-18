@@ -30,23 +30,9 @@ def receipt(order, student, delivery):
     
     """Return the receipt for an order, as text."""
     
-    pizzas, subtotal, total, discount, fee, vat = process_order(order, student, delivery)
+    processed_order = process_order(order, student, delivery)
+    return format_receipt(*processed_order)
     
-    receipt_lines = []
-    for pizza, extras, price in pizzas:
-        receipt_lines.append(line(pizza, price))
-        if len(extras) > 0:
-            receipt_lines.append("  + " + ", ".join(extras))    
-    receipt_lines.append("-" * WIDTH)
-    receipt_lines.append(line("Subtotal", subtotal))
-    if discount is not None:
-        receipt_lines.append(line("Student discount", -discount))
-    if fee is not None:
-        receipt_lines.append(line("Delivery", fee))
-    receipt_lines.append("=" * WIDTH)
-    receipt_lines.append(line("Total", total))
-    receipt_lines.append(line("of which VAT", vat))
-    return "\n".join(receipt_lines)
 
 def price(pizza, size):
     """Return the price of a pizza."""
@@ -93,3 +79,20 @@ def process_order(order, student, delivery):
         total += fee
     vat = total - total / (1 + VAT_RATE)
     return pizzas, subtotal, total, discount, fee, vat
+
+def format_receipt(pizzas, subtotal, total, discount, fee, vat):
+    receipt_lines = []
+    for pizza, extras, price in pizzas:
+        receipt_lines.append(line(pizza, price))
+        if len(extras) > 0:
+            receipt_lines.append("  + " + ", ".join(extras))    
+    receipt_lines.append("-" * WIDTH)
+    receipt_lines.append(line("Subtotal", subtotal))
+    if discount is not None:
+        receipt_lines.append(line("Student discount", -discount))
+    if fee is not None:
+        receipt_lines.append(line("Delivery", fee))
+    receipt_lines.append("=" * WIDTH)
+    receipt_lines.append(line("Total", total))
+    receipt_lines.append(line("of which VAT", vat))
+    return "\n".join(receipt_lines)
