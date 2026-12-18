@@ -26,43 +26,33 @@ SIZES = {
 }
 
 
-
-
 def receipt(order, student, delivery):
+    
     """Return the receipt for an order, as text."""
+    
+    pizzas, subtotal, total, discount, fee, vat = process_order(order, student, delivery)
+    
     receipt_lines = []
-    subtotal = 0
-    for pizza, size, extras in order:
-        price_of_pizza = price(pizza, size)
-        price_of_extras = extras_price(size, extras)
-        receipt_lines.append(line((size.capitalize() + " " + pizza), price_of_pizza + price_of_extras))
+    for pizza, extras, price in pizzas:
+        receipt_lines.append(line(pizza, price))
         if len(extras) > 0:
-            receipt_lines.append("  + " + ", ".join(extras))
-        subtotal += price_of_pizza + price_of_extras
+            receipt_lines.append("  + " + ", ".join(extras))    
     receipt_lines.append("-" * WIDTH)
     receipt_lines.append(line("Subtotal", subtotal))
-    # 10 % off for students
-    total = subtotal
-    if student and total > 0:
-        discount = total * STUDENT_DISCOUNT
+    if discount is not None:
         receipt_lines.append(line("Student discount", -discount))
-        total -= discount
-    if delivery:
-        fee = delivery_fee(total)
+    if fee is not None:
         receipt_lines.append(line("Delivery", fee))
-        total += fee
     receipt_lines.append("=" * WIDTH)
     receipt_lines.append(line("Total", total))
-    receipt_lines.append(line("of which VAT", (total - total / (1 + VAT_RATE)))) 
+    receipt_lines.append(line("of which VAT", vat))
     return "\n".join(receipt_lines)
-
 
 def price(pizza, size):
     """Return the price of a pizza."""
     if pizza not in MENU:
         raise ValueError("No such pizza: " + pizza)
     return MENU[pizza] * SIZES.get(size, 1)
-
 
 def line(text, amount):
     """Return a line of fthe receipt: the text, then the amount, right-aligned"""
@@ -83,3 +73,23 @@ def delivery_fee(total):
     if total >= FREE_DELIVERY_FROM:
         return 0
     return DELIVERY_FEE
+
+def process_order(order, student, delivery):
+    """Calculates the totals for an order. no text is made here."""
+    pizzas = []
+    subtotal = 0
+    for pizza, size, extras in order:
+        amount = price(pizza, size) + extras_price(size, extras)
+        pizzas.append((size.capitalize() + " " + pizza, extras, amount))
+        subtotal += amount
+    total = subtotal
+    discount = None
+    if student and total > 0:
+        discount = total * STUDENT_DISCOUNT
+        total -= discount
+    fee = None
+    if delivery:
+        fee = delivery_fee(total)
+        total += fee
+    vat = total - total / (1 + VAT_RATE)
+    return pizzas, subtotal, total, discount, fee, vat
