@@ -1,0 +1,95 @@
+src\pizzeria\receipt.py
+    F 41:0 extras_price - A (5)
+    F 59:0 process_order - A (5)
+    F 80:0 format_receipt - A (5)
+    F 29:0 price - A (2)
+    F 53:0 delivery_fee - A (2)
+    F 22:0 receipt - A (1)
+    F 36:0 line - A (1)
+
+7 blocks (classes, functions, methods) analyzed.
+Average complexity: A (3.0)
+src\pizzeria\receipt.py - A (50.29)
+src\pizzeria\__init__.py - A (100.00)
+src\pizzeria\__main__.py - A (79.74)
+src\pizzeria\receipt.py
+    LOC: 95
+    LLOC: 74
+    SLOC: 69
+    Comments: 0
+    Single comments: 4
+    Multi: 3
+    Blank: 19
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 3%
+src\pizzeria\__init__.py
+    LOC: 1
+    LLOC: 1
+    SLOC: 0
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 0
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+src\pizzeria\__main__.py
+    LOC: 11
+    LLOC: 5
+    SLOC: 8
+    Comments: 0
+    Single comments: 1
+    Multi: 0
+    Blank: 2
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 0%
+** Total **
+    LOC: 107
+    LLOC: 80
+    SLOC: 77
+    Comments: 0
+    Single comments: 6
+    Multi: 3
+    Blank: 21
+    - Comment Stats
+        (C % L): 0%
+        (C % S): 0%
+        (C + M % L): 3%
+────────────────────────────────── complexipy ──────────────────────────────────
+//?/C:/Users/Felix/methodsForFunctionalProgramming/clean-code/src/pizzeria/receipt.py
+    line 0  ✅  PASSED  
+    receipt 0  ✅  PASSED  
+    delivery_fee 1  ✅  PASSED  
+    price 1  ✅  PASSED  
+    process_order 4  ✅  PASSED  
+    format_receipt 5  ✅  PASSED  
+    extras_price 6  ✅  PASSED  
+
+All functions are within the allowed complexity.
+───────────────────────────── Analysis completed! ──────────────────────────────
+All checks passed!
+============================= test session starts =============================
+platform win32 -- Python 3.13.18, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\Felix\methodsForFunctionalProgramming\clean-code
+configfile: pyproject.toml
+plugins: cov-7.1.0
+collected 24 items
+
+tests\pizzeria\test_receipt.py ........................                  [100%]
+
+=============================== tests coverage ================================
+______________ coverage: platform win32, python 3.13.18-final-0 _______________
+
+Name                       Stmts   Miss Branch BrPart  Cover
+------------------------------------------------------------
+src\pizzeria\__init__.py       0      0      0      0   100%
+src\pizzeria\__main__.py       4      4      2      0     0%
+src\pizzeria\receipt.py       65      0     24      0   100%
+------------------------------------------------------------
+TOTAL                         69      4     26      0    94%
+============================= 24 passed in 0.14s ==============================
