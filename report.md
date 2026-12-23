@@ -227,6 +227,99 @@ A small refactoring of your own, in this repo: the code before, the tests you pu
 the code after, measured before and after. Link the commits, and the tags before and after.
 -->
 
+BUGS IN QUIZ:
+
+CHOSE CATEGORY:
+If anything but all lowercase is written when choosing category, the game crashes. if animals is written as Animals it crashes, no input handling is done here.
+
+
+Start game without a name
+
+
+Answers default to A if no answer is input
+
+
+Can still pick a answer that is removed by joker?
+
+
+After using joker, it still says that  we can input j for the 50/50 joker
+
+
+
+WHAT MAKES IS HARD TO TEST:
+
+in ask, input is used -> Should be a seam, ask()
+
+in ask, print is used -> Should be a seam, say()
+
+in play, print is used -> Should be a seam, say()
+
+in main(), print is used -> Should be a seam say()
+
+in main(), input is used -> Should be a seam ask()
+
+
+Should it be put in a class?
+
+
+SMELLS:
+
+Global:
+
+mysterious name: data, right
+
+
+get_hs():
+mysterious name: get_hs(), hs 
+
+
+save(name, s, cat, t):
+mysterious name: s, cat, t, hs,
+
+=======================================
+ 
+ask(q, n, total):
+
+Mixed responsibilities / long function: 
+Joker could be its own function
+Picking questions could be its own function
+
+mysterious name: q, n, t0, a, wrong, t, p, x, o
+
+Magic number: print statements 40, p = q["level] * 10,
+if t < 5 (5, +5,
+elif t < 10 ( 10, + 2),
+streak % 3 == 0 ?
+
+comments : both comments can be removed if things are broken down into different functions.
+
+Possible repeated conditionals, but one elif should be fine imo.
+
+================================================================
+
+play()
+
+Mixed responsibilities / long function:
+New game function could be made, resetting the global states.
+
+End screen function
+high score function
+
+
+mysterious names: 
+for q in data? for question in data why data?
+cats, qs, start(start_time), t, pct?, hs.
+
+duplicated code:
+print("=" * 40)
+
+magic numbers: 
+40, 100, pct 100, 60, 40
+
+repeated conditional:
+pct part, lookup table?
+
+
 ## 10 The whole quiz
 
 <!--
