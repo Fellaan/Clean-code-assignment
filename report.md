@@ -190,11 +190,28 @@ I think that clean code is code that is maintanable and readable. Anyone that un
 
 <!-- The numbers from ruff, radon, complexipy and coverage: what they showed, and what they did not. -->
 
+- The thing that suprised me the most is the fact that the cyclomatic complexity of extras_price, process_order and format_reciept got the same score of 5. And then them cognitive gave them different scores, extras_price got a 6, process_order got a 4 and format reciept got 5. In my opinion extras_price is the easiest of the three to read, but the metrics do not agree with me.
+
+- Renaming the variables gave no score but significantly approved the readability of the code.
+
+- If a colleague told me that they refactored the code and maintainability index went up by 10, I would probably trust them that the score went up but I would also want to read the code. And my first question would probably be did you add a bunch of comments?
+
+- Goodharts law, when a measurement becomes a target it ceases to be a good measurement. Metrics should be a tool to help write more sustainable code, not a target that should be fulfilled.
+
 ### What I did
+
+
 
 ### An open question
 
+- Do companies hold a "standard" score that the code should be?
+
 ### What I think now
+- Metrics can be a good way to catch code that should be refactored, but you should not blindly trust them. Several things can slip through them, such as the variable names. So reading the actual code is still important.
+
+- Maintainability index giving bonus score for comments, as writing comments that might not be needed will result in a higher score.
+
+- Using more than one metric is good, as some improvements could improve the score on one metric but might not affect another. So using metrics that complement eachother well is a good idea.
 
 ## 8 Teamwork in Assignment 2
 
